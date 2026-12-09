@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f2a4a"/>
+  <rect y="400" width="800" height="134" fill="#0b1f38"/>
+  <!-- the bus: a line with three modules -->
+  <line x1="60" y1="330" x2="740" y2="330" stroke="#e8a21a" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#e8a21a" stroke-width="6">
+    <line x1="190" y1="330" x2="190" y2="270"/>
+    <line x1="400" y1="330" x2="400" y2="270"/>
+    <line x1="610" y1="330" x2="610" y2="270"/>
+  </g>
+  <g fill="#1d4577" stroke="#e8a21a" stroke-width="4">
+    <rect x="140" y="190" width="100" height="80" rx="12"/>
+    <rect x="350" y="190" width="100" height="80" rx="12"/>
+    <rect x="560" y="190" width="100" height="80" rx="12"/>
+  </g>
+  <!-- bulb, knob, thermometer -->
+  <circle cx="190" cy="222" r="20" fill="#ffd45e"/>
+  <rect x="180" y="244" width="20" height="10" rx="3" fill="#e8a21a"/>
+  <circle cx="400" cy="230" r="26" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <line x1="400" y1="230" x2="414" y2="212" stroke="#ffd45e" stroke-width="5" stroke-linecap="round"/>
+  <rect x="604" y="206" width="12" height="44" rx="6" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="610" cy="254" r="10" fill="#ff6b5e"/>
+  <text x="400" y="130" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="bold" fill="#ffffff">HDL Buspro</text>
+  <text x="400" y="470" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" fill="#9fc3ee">Gladys Assistant · local</text>
+</svg>
