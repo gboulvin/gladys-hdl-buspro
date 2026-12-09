@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the HDL Buspro integration, created from the Gladys JavaScript template.
+- First version of the HDL Buspro integration, local over UDP through an HDL IP gateway.
+- Dimmers, relays and temperature sensors, declared in the configuration, with Gladys control and periodic reads.
+- Scene trigger "Light or switch changed", scene actions "Recall an HDL scene" and "Set a light level", dashboard widget "HDL bus".
+- Descriptions and texts in English, French, German and Spanish.
+
+### Removed
+
+- The demonstration devices, weather provider and example scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-hdl-buspro/commits/main

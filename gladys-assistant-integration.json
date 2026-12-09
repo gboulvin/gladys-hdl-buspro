@@ -3,147 +3,328 @@
   "type": "device",
   "name": "HDL Buspro",
   "description": {
-    "en": "HDL Buspro integration for Gladys Assistant.",
-    "fr": "Intégration HDL Buspro pour Gladys Assistant.",
-    "de": "HDL Buspro-Integration für Gladys Assistant.",
-    "es": "Integración de HDL Buspro para Gladys Assistant."
+    "en": "Control HDL Buspro lights, relays and sensors locally.",
+    "fr": "Pilotez en local vos lumières, relais et capteurs HDL Buspro.",
+    "de": "HDL-Buspro-Lichter, Relais und Sensoren lokal steuern.",
+    "es": "Controle localmente luces, relés y sensores HDL Buspro."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-hdl-buspro:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hdl-buspro/main/cover.png",
   "categories": ["protocols", "lighting"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the IP address of your HDL Buspro IP gateway (UDP port 6000), then list your modules. The bus cannot be scanned: each device is declared as kind:subnet.device.channel:name, separated by \";\" (kinds: dimmer, switch, temperature; temperature has no channel). Example: dimmer:1.4.1:Living room;switch:1.5.2:Garden;temperature:1.6:Hall.",
+        "fr": "Saisissez l'adresse IP de votre passerelle IP HDL Buspro (port UDP 6000), puis listez vos modules. Le bus ne peut pas être scanné : chaque appareil se déclare sous la forme type:sous-réseau.appareil.canal:nom, séparés par « ; » (types : dimmer, switch, temperature ; temperature n'a pas de canal). Exemple : dimmer:1.4.1:Salon;switch:1.5.2:Jardin;temperature:1.6:Entrée.",
+        "de": "Geben Sie die IP-Adresse Ihres HDL-Buspro-IP-Gateways (UDP-Port 6000) ein und listen Sie dann Ihre Module auf. Der Bus kann nicht gescannt werden: Jedes Gerät wird als Typ:Subnetz.Gerät.Kanal:Name angegeben, getrennt durch „;\" (Typen: dimmer, switch, temperature; temperature hat keinen Kanal). Beispiel: dimmer:1.4.1:Wohnzimmer;switch:1.5.2:Garten;temperature:1.6:Flur.",
+        "es": "Introduzca la dirección IP de su pasarela IP HDL Buspro (puerto UDP 6000) y liste sus módulos. El bus no se puede escanear: cada dispositivo se declara como tipo:subred.dispositivo.canal:nombre, separados por «;» (tipos: dimmer, switch, temperature; temperature no tiene canal). Ejemplo: dimmer:1.4.1:Salón;switch:1.5.2:Jardín;temperature:1.6:Entrada."
+      }
     },
     {
-      "key": "latitude",
+      "key": "gateway_host",
+      "type": "string",
+      "label": {
+        "en": "Gateway IP address",
+        "fr": "Adresse IP de la passerelle",
+        "de": "IP-Adresse des Gateways",
+        "es": "Dirección IP de la pasarela"
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "gateway_port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Gateway UDP port",
+        "fr": "Port UDP de la passerelle",
+        "de": "UDP-Port des Gateways",
+        "es": "Puerto UDP de la pasarela"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 6000,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "source_subnet",
+      "type": "number",
+      "label": {
+        "en": "Bus subnet used by Gladys",
+        "fr": "Sous-réseau du bus utilisé par Gladys",
+        "de": "Von Gladys genutztes Bus-Subnetz",
+        "es": "Subred del bus usada por Gladys"
+      },
+      "required": false,
+      "default": 1,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "key": "source_device",
+      "type": "number",
+      "label": {
+        "en": "Bus device number used by Gladys",
+        "fr": "Numéro d'appareil du bus utilisé par Gladys",
+        "de": "Von Gladys genutzte Bus-Gerätenummer",
+        "es": "Número de dispositivo del bus usado por Gladys"
+      },
+      "description": {
+        "en": "An address not used by any module of the bus.",
+        "fr": "Une adresse qu'aucun module du bus n'utilise.",
+        "de": "Eine Adresse, die kein Modul des Busses nutzt.",
+        "es": "Una dirección que no use ningún módulo del bus."
+      },
+      "required": false,
+      "default": 254,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "key": "devices",
+      "type": "string",
+      "label": {
+        "en": "Devices",
+        "fr": "Appareils",
+        "de": "Geräte",
+        "es": "Dispositivos"
+      },
+      "placeholder": {
+        "en": "dimmer:1.4.1:Living room;switch:1.5.2:Garden",
+        "fr": "dimmer:1.4.1:Salon;switch:1.5.2:Jardin",
+        "de": "dimmer:1.4.1:Wohnzimmer;switch:1.5.2:Garten",
+        "es": "dimmer:1.4.1:Salón;switch:1.5.2:Jardín"
+      },
+      "required": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the devices are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des appareils, en secondes (une minute minimum).",
+        "de": "Wie oft die Geräte gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los dispositivos, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "state_changed",
+      "label": {
+        "en": "Light or switch changed",
+        "fr": "Lumière ou interrupteur modifié",
+        "de": "Licht oder Schalter geändert",
+        "es": "Luz o interruptor cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A bus device turned on or off, for example from a wall button.",
+        "fr": "Un appareil du bus s'est allumé ou éteint, par exemple depuis un bouton mural.",
+        "de": "Ein Busgerät wurde ein- oder ausgeschaltet, z. B. über einen Wandtaster.",
+        "es": "Un dispositivo del bus se encendió o apagó, por ejemplo desde un pulsador de pared."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": false
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Stufe (%)",
+            "es": "Nivel (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "activate_scene",
+      "label": {
+        "en": "Recall an HDL scene",
+        "fr": "Activer une scène HDL",
+        "de": "HDL-Szene aufrufen",
+        "es": "Activar una escena HDL"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Recall a scene stored in an HDL module.",
+        "fr": "Active une scène enregistrée dans un module HDL.",
+        "de": "Ruft eine in einem HDL-Modul gespeicherte Szene auf.",
+        "es": "Activa una escena guardada en un módulo HDL."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "subnet",
+          "type": "number",
+          "label": {
+            "en": "Module subnet",
+            "fr": "Sous-réseau du module",
+            "de": "Subnetz des Moduls",
+            "es": "Subred del módulo"
+          },
+          "required": true,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "key": "device",
+          "type": "number",
+          "label": {
+            "en": "Module device number",
+            "fr": "Numéro du module",
+            "de": "Gerätenummer des Moduls",
+            "es": "Número del módulo"
+          },
+          "required": true,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "key": "area",
+          "type": "number",
+          "label": {
+            "en": "Area number",
+            "fr": "Numéro de zone",
+            "de": "Bereichsnummer",
+            "es": "Número de zona"
+          },
+          "required": true,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "key": "scene",
+          "type": "number",
+          "label": {
+            "en": "Scene number",
+            "fr": "Numéro de scène",
+            "de": "Szenennummer",
+            "es": "Número de escena"
+          },
+          "required": true,
+          "min": 0,
+          "max": 255
+        }
+      ],
+      "outputs": [
+        {
+          "key": "activated",
+          "type": "boolean",
+          "label": {
+            "en": "Scene recalled",
+            "fr": "Scène activée",
+            "de": "Szene aufgerufen",
+            "es": "Escena activada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_light_level",
+      "label": {
+        "en": "Set a light level",
+        "fr": "Régler le niveau d'une lumière",
+        "de": "Lichtstufe einstellen",
+        "es": "Ajustar el nivel de una luz"
+      },
+      "description": {
+        "en": "Set a dimmer or relay channel to a level from 0 to 100 %.",
+        "fr": "Règle un canal variateur ou relais à un niveau de 0 à 100 %.",
+        "de": "Stellt einen Dimmer- oder Relaiskanal auf 0 bis 100 % ein.",
+        "es": "Ajusta un canal de regulador o relé de 0 a 100 %."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,26 +332,56 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Stufe (%)",
+            "es": "Nivel (%)"
+          },
+          "required": true,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level set (%)",
+            "fr": "Niveau réglé (%)",
+            "de": "Eingestellte Stufe (%)",
+            "es": "Nivel ajustado (%)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "bus_status",
+      "label": {
+        "en": "HDL bus",
+        "fr": "Bus HDL",
+        "de": "HDL-Bus",
+        "es": "Bus HDL"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Gateway, device count, live levels and a button to read the bus.",
+        "fr": "Passerelle, nombre d’appareils, niveaux en direct et bouton de lecture du bus.",
+        "de": "Gateway, Geräteanzahl, Live-Werte und Taste zum Lesen des Busses.",
+        "es": "Pasarela, número de dispositivos, niveles en vivo y botón para leer el bus."
       },
       "icon": "activity",
       "action_timeout_seconds": 15
